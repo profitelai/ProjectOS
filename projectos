@@ -1,0 +1,11 @@
+#!/bin/bash
+# Command-line fast copy (16 threads): everything inside SOURCE goes into DESTINATION.
+#   ./projectos copy SOURCE DESTINATION [--newer] [--progress]
+#   ./projectos move SOURCE DESTINATION
+#   ./projectos ask "question"        checks that the Claude CLI answers
+here="$(cd "$(dirname "$0")" && pwd)"
+for app in "$here/build/ProjectOS.app" "/Applications/ProjectOS.app"; do
+    if [ -x "$app/Contents/MacOS/ProjectOS" ]; then exec "$app/Contents/MacOS/ProjectOS" "$@"; fi
+done
+echo "ProjectOS.app not found. Run ./build.sh first." >&2
+exit 1
