@@ -4,6 +4,8 @@ Your home base for projects and files on a Mac: two panels to copy and move betw
 
 ProjectOS grew out of FastCopy, the Windows copy tool in this repository. It keeps the same two panels and the same keys.
 
+**UGREEN NAS:** a web version that runs on the NAS as an App Center package is in [`ugreen/`](ugreen/README.md).
+
 ## Install
 
 **You need:** a Mac with macOS 13 or newer, and Xcode or the Xcode command line tools (to build it once).
