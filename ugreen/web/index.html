@@ -29,6 +29,20 @@
     <section class="pane" data-side="1" aria-label="Right panel"></section>
   </div>
 
+  <section id="chat" aria-label="Ask Claude" hidden>
+    <div id="chat-log" role="log"></div>
+    <form id="chat-form">
+      <input id="chat-box" placeholder="Ask Claude, for example: tick all the PDFs on the left" aria-label="Ask Claude" autocomplete="off">
+      <button id="chat-send">Send</button>
+      <select id="chat-model" aria-label="Model">
+        <option value="haiku">Haiku (fastest)</option>
+        <option value="sonnet" selected>Sonnet</option>
+        <option value="opus">Opus (deepest)</option>
+      </select>
+      <label><input id="chat-share" type="checkbox" checked> Let Claude see both file lists</label>
+    </form>
+  </section>
+
   <div id="statusbar">
     <span id="status" role="status"></span>
     <progress id="progress" max="1" value="0" hidden></progress>
@@ -58,9 +72,10 @@
 </dialog>
 
 <template id="pane-template">
+  <div class="drives" role="group" aria-label="Drives"></div>
   <div class="bar">
     <button class="up" title="Up one folder">&uarr;</button>
-    <span class="path"></span>
+    <div class="path"></div>
     <select class="projects" aria-label="Projects"></select>
   </div>
   <div class="scroll">

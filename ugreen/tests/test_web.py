@@ -30,6 +30,7 @@ class WebTests(unittest.TestCase):
         thread.start()
         self.addCleanup(server.server_close)
         self.addCleanup(server.shutdown)
+        self.app = server.RequestHandlerClass.app
         self.base = f"http://127.0.0.1:{server.server_address[1]}"
         self.browser = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
@@ -61,6 +62,18 @@ class WebTests(unittest.TestCase):
                 return state
             time.sleep(0.01)
         self.fail("job did not finish")
+
+    def test_asking_claude_needs_a_sign_in(self):
+        self.assertEqual(self.api("/api/claude")[0], 401)
+        self.assertEqual(self.api("/api/ask", {"question": "hi"})[0], 401)
+
+    def test_claude_is_off_when_the_cli_is_not_there(self):
+        self.app.claude = None
+        self.login()
+        self.assertEqual(self.api("/api/claude")[1], {"available": False})
+        status, body = self.api("/api/ask", {"question": "hi", "panels": {}})
+        self.assertEqual(status, 400)
+        self.assertIn("install-on-nas.sh", body["error"])
 
     def test_nothing_is_shown_before_signing_in(self):
         self.assertEqual(self.api("/api/list?path=Share")[0], 401)
