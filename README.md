@@ -1,16 +1,27 @@
+# ProjectOS
+
+A two-panel file manager for your projects: copy, move, zip and find folders, and never lose your place.
+
+| Edition | Runs on | Get it |
+| --- | --- | --- |
+| **Mac app** | macOS 13 or newer | Build it from this folder, [steps below](#install) |
+| **UGREEN NAS app** | UGREEN NAS (x86_64), UGOS 1.13 or later, with Docker | [Download 0.1.0](https://github.com/profitelai/ProjectOS/releases/tag/ugreen-v0.1.0) (pre-release), [details](ugreen/README.md) |
+
+![The UGREEN NAS edition: two panels, with two files ticked](ugreen/docs/screenshot.png)
+
+*The UGREEN NAS edition, shown with sample folders. It has not been installed on a NAS yet.*
+
 # ProjectOS for Mac
 
 Your home base for projects and files on a Mac: two panels to copy and move between folders, a **Projects** tree so you never lose your place, and Claude built in to find, sort and tick things for you.
 
 ProjectOS grew out of FastCopy, the Windows copy tool in this repository. It keeps the same two panels and the same keys.
 
-**UGREEN NAS:** a web version that runs on the NAS as an App Center package is in [`ugreen/`](ugreen/README.md).
-
 ## Install
 
 **You need:** a Mac with macOS 13 or newer, and Xcode or the Xcode command line tools (to build it once).
 
-1. Open Terminal in this `mac` folder.
+1. Download this repository and open Terminal in its folder.
 2. Run `./build.sh install`.
 3. Open **ProjectOS** from your Applications folder.
 
