@@ -13,6 +13,7 @@ IMAGE="profitelai/projectos:$VERSION"   # the name docker save records
 
 [ -x "$UGCLI" ] || { echo "Run first: chmod +x $UGCLI" >&2; exit 1; }
 mkdir -p app/rootfs_amd64/images
+rm -f app/rootfs_amd64/images/projectos-*.tar   # the packer refuses an image from an earlier version
 docker build --platform linux/amd64 --provenance=false -t "$IMAGE" .
 docker save -o "app/rootfs_amd64/images/projectos-$VERSION.tar" "$IMAGE"
 # The packer gets no network and sees only the package folder

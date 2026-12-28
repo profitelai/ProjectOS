@@ -13,9 +13,10 @@ from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlsplit
 
+import assistant
 import files
 
-WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web")
+WEB =os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "web")
 PAGES = {"/": ("index.html", "text/html"), "/app.js": ("app.js", "text/javascript"),
          "/style.css": ("style.css", "text/css")}
 SECURITY = {
@@ -93,6 +94,8 @@ class App:
     def __init__(self, roots, password):
         self.roots, self.password = roots, password
         self.jobs = Jobs()
+        self.claude = assistant.find_cli(os.environ)
+        self.asking = threading.Lock()
         self.sessions = {}
         self.lock = threading.Lock()
         self.failures, self.locked_until = 0, 0.0
@@ -151,8 +154,17 @@ def _mkdir(app, body):
     return 200, {}
 
 
+def _ask(app, body):
+    if not app.asking.acquire(blocking=False):
+        raise files.Refused("Claude is still answering the last question.")
+    try:
+        return 200, assistant.ask(app.roots, app.claude, body, os.environ)
+    finally:
+        app.asking.release()
+
+
 POSTS = {"/api/copy": lambda a, b: _copy(a, b, False), "/api/move": lambda a, b: _copy(a, b, True),
-         "/api/zip": _zip, "/api/delete": _delete, "/api/mkdir": _mkdir}
+         "/api/zip": _zip, "/api/delete": _delete, "/api/mkdir": _mkdir, "/api/ask": _ask}
 
 
 def _list(app, query):
@@ -170,6 +182,7 @@ def _job(app, query):
 
 
 GETS = {"/api/list": _list, "/api/job": _job,
+        "/api/claude": lambda app, query: (200, {"available": bool(app.claude)}),
         "/api/find": lambda app, query: (200, {"found": files.find(app.roots, query.get("q", ""))})}
 
 

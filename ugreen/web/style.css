@@ -23,7 +23,20 @@ header { display: flex; gap: 12px; align-items: center; }
 .pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
 .pane.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .bar { display: flex; gap: 8px; align-items: center; padding: 6px; border-bottom: 1px solid var(--line); }
-.path { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 600; direction: rtl; text-align: left; }
+.drives { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 6px 0; }
+.drives button { padding: 3px 10px; }
+.drives button[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.path { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font-weight: 600; scrollbar-width: none; }
+.path button { border: 0; background: none; padding: 2px 4px; font-weight: 600; }
+.path button:hover { text-decoration: underline; }
+#chat { display: flex; flex-direction: column; gap: 6px; }
+#chat-log { max-height: 22vh; overflow: auto; padding: 4px 8px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; white-space: pre-wrap; }
+#chat-log:empty { display: none; }
+#chat-log p { margin: 3px 0; overflow-wrap: anywhere; }
+#chat-log .user { color: var(--soft); }
+#chat-log .note { color: var(--tick); }
+#chat-form { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+#chat-box { flex: 1 1 240px; min-width: 0; }
 .projects { max-width: 40%; }
 .scroll { flex: 1; min-height: 0; overflow: auto; }
 table { width: 100%; border-collapse: collapse; table-layout: fixed; }
@@ -32,7 +45,7 @@ th { position: sticky; top: 0; background: var(--card); text-align: left; font-w
 th, td { padding: 3px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 th:nth-child(2) { width: 56px; }
 th:nth-child(3) { width: 90px; }
-th:nth-child(4) { width: 96px; }
+th:nth-child(4) { width: 106px; }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 tbody tr { user-select: none; }
 .pane.active tr.cursor { background: var(--cursor); }

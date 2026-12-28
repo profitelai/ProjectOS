@@ -1,6 +1,6 @@
 services:
   projectos:
-    image: profitelai/projectos:0.1.0
+    image: profitelai/projectos:0.1.1
     network_mode: bridge
     ports:
       - 8765:8765

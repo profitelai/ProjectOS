@@ -1,3 +1,6 @@
 app/rootfs_amd64/images/*.tar
 app/build_dir/
 __pycache__/
+# Written by install-on-nas.sh: holds your password and token
+/.env
+/docker-compose.yaml
