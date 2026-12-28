@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProjectOS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<form id="signin" hidden>
+  <h1>ProjectOS</h1>
+  <label for="password">Password</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button>Sign in</button>
+  <p id="signin-error" role="alert"></p>
+</form>
+
+<main id="app" hidden>
+  <header>
+    <h1>ProjectOS</h1>
+    <form id="find" role="search">
+      <input id="query" type="search" placeholder="Find a folder by project or domain name" aria-label="Find a folder">
+      <button>Find</button>
+    </form>
+  </header>
+
+  <div id="panes">
+    <section class="pane" data-side="0" aria-label="Left panel"></section>
+    <section class="pane" data-side="1" aria-label="Right panel"></section>
+  </div>
+
+  <div id="statusbar">
+    <span id="status" role="status"></span>
+    <progress id="progress" max="1" value="0" hidden></progress>
+    <label><input id="newer" type="checkbox" checked> Copy only if newer</label>
+  </div>
+
+  <nav id="actions" aria-label="File actions">
+    <button data-do="download">F3 Download</button>
+    <button data-do="copy">F5 Copy</button>
+    <button data-do="move">F6 Move</button>
+    <button data-do="mkdir">F7 New folder</button>
+    <button data-do="delete">F8 Delete</button>
+    <button data-do="zip">F9 Zip</button>
+    <button data-do="save">Save to Projects</button>
+  </nav>
+</main>
+
+<dialog id="ask">
+  <form method="dialog">
+    <p id="ask-text"></p>
+    <input id="ask-input" aria-label="Name">
+    <menu>
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button value="ok" id="ask-ok">OK</button>
+    </menu>
+  </form>
+</dialog>
+
+<template id="pane-template">
+  <div class="bar">
+    <button class="up" title="Up one folder">&uarr;</button>
+    <span class="path"></span>
+    <select class="projects" aria-label="Projects"></select>
+  </div>
+  <div class="scroll">
+    <table tabindex="0">
+      <thead><tr>
+        <th data-sort="name">Name</th>
+        <th data-sort="ext">Ext</th>
+        <th data-sort="size" class="num">Size</th>
+        <th data-sort="modified" class="num">Date</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="foot"></div>
+</template>
+<script src="app.js"></script>
+</body>
+</html>

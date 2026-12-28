@@ -1,0 +1,3 @@
+app/rootfs_amd64/images/*.tar
+app/build_dir/
+__pycache__/
