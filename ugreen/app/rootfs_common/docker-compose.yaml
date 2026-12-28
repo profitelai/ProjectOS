@@ -1,0 +1,19 @@
+services:
+  projectos:
+    image: profitelai/projectos:0.1.0
+    network_mode: bridge
+    ports:
+      - 8765:8765
+    volumes:
+      - ${FOLDERS}
+    environment:
+      - PROJECTOS_PASSWORD=${PASSWORD}
+      - TZ=${TZ}
+    # The NAS user and group that will own what ProjectOS copies
+    user: "1000:10"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

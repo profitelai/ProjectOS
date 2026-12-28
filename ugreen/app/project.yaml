@@ -1,0 +1,45 @@
+spec_version: "2.1"
+app_id: com.profitelai.projectos   # cannot be changed once published
+version: 0.1.0
+support_arch:
+  - amd64
+product_series:
+  - nasync
+is_docker_app: true
+only_admin: true
+port: 8765
+open_type: tab
+tag_types:
+  - utility
+depend_fw_version: 1.13.0.0000
+depend_docker_version: 1.7.0.0000
+license_agreement_link:
+  - https://github.com/profitelai/ProjectOS/blob/main/LICENSE
+source_code_link:
+  - https://github.com/profitelai/ProjectOS
+parameters:
+  - key: FOLDERS
+    type: path
+    multi: true
+    required: true
+    i18n:
+      en-US:
+        name: Folders
+        description: The folders ProjectOS may open, copy and move
+  - key: PASSWORD
+    type: password
+    required: true
+    min_length: 8
+    i18n:
+      en-US:
+        name: Password
+        description: At least 8 characters. You type it to open ProjectOS.
+i18n:
+  en-US:
+    name: ProjectOS
+    description: Two panels to copy, move, find and zip files and folders on your NAS
+    author: profitelai
+    publisher: profitelai
+    official: https://github.com/profitelai/ProjectOS
+    publisher_link: https://github.com/profitelai
+    help: https://github.com/profitelai/ProjectOS
